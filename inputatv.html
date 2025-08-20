@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FormularioCadastroCliente</title>
+    <style>
+        body{
+            padding: 10px;
+            text-align: center;
+            align-items: center;
+        }
+        p:after{
+            content: ":";
+        }
+        button{
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+
+    <form action=" " onsubmit="verifica(event)">
+
+        <label for="iinput-nome">Nome:</label>
+      
+        <input type="text" name="nome" id="iinput-nome" required>
+        
+        <p id="res-nome" class="valida"></p>
+
+       
+        <p>Genero</p>
+         <label for="genero-m" >
+        <input type="radio" id="genero-m" name="genero-radio" value="masculino"  >
+        </label>
+        <label for="genero-f">
+        <input type="radio" id="genero-f" name="genero-radio" value="feminino" >
+        </label>
+        <p id="resgen" class="resgen" class=" resgen valida" ></p>
+
+        <label for="iemail">Email:</label>
+        
+        <input type="email" name="email" id="iemail"  required>
+        <p id="res-email" class="valida"></p>
+
+        <label for="isenha"></label>
+        <p>Senha</p>
+        <input id="isenha" type="password"  required min="3" max="6"  required placeholder="********">
+        <p id="resenha" class="valida"></p>
+
+        <label for="confpass"></label>
+        <input type="password" id="confpass" min="3" max="6" required placeholder="Confirmação de senha (********)">
+        <p id="resconf" class="valida"></p>
+<button type="submit" >Verificar</button>
+    </form>
+    
+        <script>
+        
+function verifica(e){
+
+    e.preventDefault()
+
+     const nome = document.getElementById('iinput-nome').value.trim()
+                const Valoremail = document.getElementById("iemail").value.trim();
+                 const senha = document.getElementById("isenha").value;
+       const confirmaSenha= document.getElementById('confpass').value;
+                const selecioGen =  document.querySelector('input[name="genero-radio"]:checked')
+
+              
+                
+               
+
+                const respostaNome= document.getElementById("res-nome");
+
+                const respostaGenero = document.getElementById('resgen')
+
+                const respostaEmail = document.getElementById("res-email");
+
+                const respostaSenha = document.getElementById("resenha");
+                const respostaConf= document.getElementById("resconf")
+
+                let valido = true
+
+                respostaNome.innerText= ''
+                respostaEmail.innerText= ''
+                respostaSenha.innerText= ''
+                respostaConf.innerText = ''
+
+                
+
+                 
+
+                if(nome.length<5 ){
+                      respostaNome.innerText = 'Digite um nome corretamente! (Pelo menos 5 letras)'
+                    
+                      valido = false
+                     
+                }
+                else{
+
+                       respostaNome.innerText= `bem vindo ${nome.toLowerCase()}`
+                }
+            }
+
+                if(Valoremail.length<9 || !Valoremail.includes("@")){
+                    valido = false
+                    respostaEmail.innerText= 'Digite um Email Válido'
+                  
+                   
+                }
+                else{
+                   respostaEmail.innerText = 'Email Válido'
+                }
+
+                  
+
+                if(senha.length<3 || senha.length>6){
+                 respostaSenha.innerText = 'Digite a senha corretamente'
+                    valido = false
+                }
+
+                else{
+                    respostaSenha.innerText = "senha válida"
+                }
+
+               if(senha!== confirmaSenha){
+                respostaConf.innerText = "as senhas não coincidem"
+            
+                valido = false
+               }
+
+               else{
+                respostaConf.innerText = "as senhas coincidem"
+               }
+              
+               
+
+                if(!selecioGen){
+                     
+                     valido = false
+                     respostaGenero.innerText = 'Selecione um genero'
+                }
+
+              
+                else{
+                    const generoSelect = selecioGen.value;
+                }
+                if(generoSelect === 'masculino'){
+                    respostaGenero.innerText= 'Genero : Maculino'
+                }
+                else if (generoSelect === 'feminino'){
+                       respostaGenero.innerText = 'Genero: Feminino'
+                }
+    
+
+         if(valido){
+                alert('Formulário Enviado')
+               }
+               else{
+                alert('Formulário não enviado')
+               }
+            
+
+            
+    
+    
+        </script>
+
+
+
+    
+</body>
+</html>

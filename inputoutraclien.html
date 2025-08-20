@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Produtos</title>
+<style>
+body{
+padding: 20px;
+text-align: left;
+align-items: flex-start;
+justify-content: center;
+
+}
+p:after{
+content: ":";
+}
+
+h1,h4,p{
+    font-weight: lighter;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: rgb(104, 103, 103);
+}
+input{
+    border-radius: 10px;
+    margin-bottom: 10px;
+    max-width: 190px;
+padding: 5px;
+display: flex;
+flex-wrap: nowrap;
+flex-direction: row;
+border: 1px solid rgba(128, 128, 128, 0.37);
+border-top-left-radius: 10px;
+border-top-right-radius: 10px;
+border-bottom: 1px solid rgba(27, 27, 27, 0.616);
+border-top: 1px solid gray;
+}
+
+input[type="number"]:placeholder-shown::before{
+content: "R$";
+}
+
+button{
+    padding: 9px;
+    width: 130px;
+    border-top: 1px solid rgba(0, 0, 0, 0.377);
+    border-left: 1px solid gray;
+    border-right: 1px solid gray;
+    border-bottom: 2px solid gray;
+    border-radius: 5px;
+    transform: scale(0.9);
+    width: 180px;
+    margin-left: -10px;
+}
+
+
+form{
+display: grid;
+gap: 5px;
+grid-column: auto;
+}
+</style>
+</head>
+<body>
+<header></header>
+
+<form action="">
+  
+
+<label for="produ-nomeselect"></label>
+<p>Nome do Produto</p>
+ <input type="text" id="produ-nomeselect" name="nome" required oninput="teste()" placeholder="Produto procurado?" >
+
+
+<label for="itextarea"></label>
+<p>Descrição</p>
+<textarea name="descricao" id="itextarea" required ></textarea>
+
+<label for="preco">
+<p>Preço (R$)</p>
+<input type="number" id="currency-produ" oninput="teste()">
+</label>
+
+
+ <label for="quantidade">
+<p>Quantidade</p>
+<input type="number" id="quantidade" required oninput="teste()" >
+</label>
+
+<label for="porcentagem">
+<p>Desconto (%)</p>
+<input type="number" id="porcentagem" oninput="teste()" >
+</label>
+
+
+<label for="data">
+ <p>Data de Cadastro</p>
+<input type="date" name="" id="data">
+</label>
+<h6 class="res-data"></h6>
+
+<button value="Cadastrar Produto" onclick="testa(event)" id="verifica" oninput="teste()">Cadastrar Produto</button>
+</form>
+
+<h1 id="topo-title-produ"></h1>
+
+ <h5 class="resp-nome"></h5>
+<h5 class="resp-area"></h5>
+<h5 class="res-quantidade"></h5>
+<h5 class="preco-unidade"></h5>
+<h5 class="resp-preco"></h5>
+<h5 class="res-porcentagem"></h5>
+<h5 class="preconormal"></h5>
+<h5 class="precofinal"></h5>
+<h5 class="dataCad"></h5>
+
+
+
+    <script>
+
+
+function testa(e){
+
+e.preventDefault()
+
+const topoTitulo = document.getElementById("topo-title-produ")
+const nome = document.getElementById('produ-nomeselect').value
+const area = document.getElementById('itextarea').value
+const preco = parseInt(document.getElementById('currency-produ').value)
+const quantidade = parseFloat(document.getElementById('quantidade').value)
+const porcentagem = parseFloat(document.getElementById('porcentagem').value)
+const data = document.getElementById('data').value
+var numeral = document.querySelector('input[type="number"]')
+
+const respostaNome = document.querySelector('.resp-nome')
+const respostaPreco = document.querySelector('.resp-preco')
+const respostaArea = document.querySelector('.resp-area')
+const respostaQuantidade = document.querySelector('.res-quantidade')
+const respostaPorcentagem = document.querySelector('.res-porcentagem')
+const respostaDiario = document.querySelector('.res-data')
+
+const respostaPrecouni= document.querySelector('.preconormal')
+const respostaPrecofinal = document.querySelector('.precofinal')
+const respostaDatacadastrada = document.querySelector('.dataCad')
+const respostaUnidade= document.querySelector('.preco-unidade')
+
+/*
+calculos*/
+
+
+
+
+respostaNome.innerText = ''
+respostaPreco.innerText = ''
+respostaArea.innerText= ''
+respostaQuantidade.innerText = ''
+respostaPorcentagem.innerText =''
+respostaDiario.innerText = ''
+
+var valida = true
+
+
+if (numeral != Number){
+alert('Digite os campos corretamente')
+}
+
+
+//nome
+
+if(nome < 3 && !isNaN(nome)){
+respostaNome.innerHTML=`Digite um nome`
+valida= false
+}
+
+else{
+respostaNome.innerHTML = `Nome: ${nome}`
+ valida = true 
+}
+
+//preço
+const precoNumero= parseInt(preco)
+if(isNaN(precoNumero)|| precoNumero<=0){
+ respostaPreco.innerText = 'Digite um preço válido!'
+ valida = false
+}
+else{
+const formato = new Intl.NumberFormat('pt-BR',{
+style: 'currency',
+currency: 'BRL'
+
+})
+respostaPreco.innerText= formato.format(preco)
+valida = true 
+}
+
+//descrição
+
+if(area.length <5 ){
+alert('Precisa de pelo menos 5 caracteres')
+valida = false 
+}
+else{
+respostaArea.innerHTML = `Descrição: ${area}`
+}
+
+//quantidade 
+
+if(isNaN(quantidade) || quantidade< 1 ){
+respostaQuantidade.innerHTML= 'Selecione ao menos 1 item '
+valida = false
+}
+else{
+respostaQuantidade.innerHTML = `Quantidade: ${quantidade}`
+}
+
+//desconto 
+
+if(isNaN (porcentagem ) || porcentagem < 0 || porcentagem > 100){
+alert("A porcentagem precisa ser entre 0% e 100%")
+}
+else if(porcentagem !== ''){
+respostaPorcentagem.innerHTML = `Desconto: ${porcentagem}%`
+}
+//data
+
+const diaSelect = new Date(data)
+const dia = new Date()
+const ano = dia.getFullYear
+
+
+
+if(diaSelect<dia){
+respostaDiario.innerHTML= `Digite uma data válida (a data nao pode ter passado) )` }
+
+else if(data.value == ''){
+ respostaDiario.innerHTML = `Digite um valor`
+}
+else{
+respostaDiario.innerHTML = `Data válida!!!`
+}
+
+ const totalPrecifica = preco * quantidade
+const totalDesconta = totalPrecifica * (porcentagem/100)
+const total = totalPrecifica - totalDesconta
+
+const formata = new Intl.NumberFormat('pt-BR',{
+    style: 'currency',
+    currency: "BRL"
+})
+
+topoTitulo.innerHTML = `Resultado do Cadastro:`
+respostaArea.innerHTML = `Descrição: ${area}`
+respostaUnidade.innerHTML = `Preço Unitário: R$ ${preco}`
+//console.log("preço:", formata.format(preco));
+respostaPrecouni.innerHTML = `Preço sem Desconto: R$ ${preco}`
+
+respostaPorcentagem.innerHTML = `Desconto:  ${porcentagem}%`
+respostaPrecouni.innerHTML = `Preço sem Desconto: R$ ${preco}`
+respostaPrecofinal.innerHTML = `Preço Final com desconto: R$ ${total}`
+respostaDatacadastrada.innerHTML = `Data de cadastro:  ${data}`
+
+
+respostaArea.classList.add("some")
+
+const bottom = document.getElementById("verifica")
+bottom.style.transform = scale(1.9)
+
+
+}//fim da função
+
+ function teste(){
+        var input= document.getElementsByTagName(input)
+        console.log('mudou')
+      }
+
+
+
+</script>
+
+</body>
+</html>
